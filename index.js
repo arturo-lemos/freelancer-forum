@@ -33,3 +33,58 @@ function averageRate(freelancers) {
   }
   return totalRate / freelancers.length;
 }
+//
+// console.log("Average rate:", averageRate(freelancers));
+//
+function freelancerCard(freelancer) {
+  const { name, occupation, rate } = freelancer;
+  const $article = document.createElement("article"); //I originally used backticks but later corrected this to quotations because it needs to be a string.
+  $article.classList.add("card"); //Corrected as well.
+
+  $article.innerHTML = `
+    <p>Name: ${name}</p>
+    <p class="occupation">Occupation: ${occupation}</p>
+    <p>Rate: ${rate}/hr</p>
+    `;
+  return $article;
+}
+
+function Cards() {
+  const $container = document.createElement("article");
+  $container.classList.add("cards");
+
+  const $cards = freelancers.map(freelancerCard);
+  $container.replaceChildren(...$cards);
+
+  return $container;
+}
+
+function averageRateComponent(freelancers) {
+  const avg = averageRate(freelancers).toFixed(2); // Round to 2 decimal places
+  const $section = document.createElement("section");
+  $section.classList.add("average-rate");
+
+  $section.innerHTML = `
+    <h3>Average Rate: $${avg} per hour</h3>
+  `;
+
+  return $section;
+}
+
+function render() {
+  const $app = document.querySelector("#app");
+
+  $app.innerHTML = `
+    <h1>Freelancers</h1>
+    <div id="average-rate"></div>
+    <div id="freelancer-list"></div>
+  `;
+
+  const $rateSection = $app.querySelector("#average-rate");
+  $rateSection.replaceWith(averageRateComponent(freelancers));
+
+  const $list = $app.querySelector("#freelancer-list");
+  $list.replaceWith(Cards());
+}
+
+render();
